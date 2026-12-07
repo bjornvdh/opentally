@@ -3,7 +3,10 @@
 #include "buildconfig.h"
 #include "channelmessage.h"
 #include "oscserver/oscdispatcher.h"
+
+#ifdef HAS_BUZZER
 #include <Buzzer.h>
+#endif
 
 #include "channelsound.h"
 
@@ -18,18 +21,22 @@ struct ChannelSoundStruct
 
 ChannelSoundStruct _channelsounds[CHANNEL_COUNT];
 
+#ifdef HAS_BUZZER
 void onBuzzerStateChange(BuzzerInfo* sender) {}
 
 Buzzer myBuzzer(BUZZER_PIN, onBuzzerStateChange, "BUZZER");
+#endif
 
 void channelsound_setup()
 {
+#ifdef HAS_BUZZER
     myBuzzer.init();
     myBuzzer.buzz(8000, 10);
     delay(50);
     myBuzzer.buzz(5500, 10); 
     delay(50);
-    myBuzzer.buzz(6500, 10);     
+    myBuzzer.buzz(6500, 10);
+#endif
 }
 
 void channelsound_receive(OSCMessage &msg)
@@ -61,6 +68,7 @@ void channelsound_receive(OSCMessage &msg)
     _channelsounds[numChannel].hasPlayed = true;
     xSemaphoreGive(channelSoundMutex);
 
+#ifdef HAS_BUZZER
     if(!hasAlreadyPlayed)
     {
         if(sound == 0)
@@ -80,6 +88,7 @@ void channelsound_receive(OSCMessage &msg)
             myBuzzer.buzz(6500, 10);  
         }
     }
+#endif
 }
 
 void channelsound_set(int numChannel, int sound)
