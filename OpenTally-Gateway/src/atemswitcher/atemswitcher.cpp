@@ -2,7 +2,7 @@
 #include <ATEMbase.h>
 #include <ATEMstd.h>
 #include <WiFi.h>
-#include <WiFiUDP.h>
+#include <WiFiUdp.h>
 #include <FS.h>
 #include <SPIFFS.h>
 
