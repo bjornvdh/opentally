@@ -26,8 +26,7 @@ String _titleAndApname;
 
 String net_getMacAddress() {
     uint8_t baseMac[6];
-    // Get MAC address for WiFi station
-    esp_read_mac(baseMac, ESP_MAC_WIFI_STA);
+    WiFi.macAddress(baseMac);
     char baseMacChr[18] = {0};
     sprintf(baseMacChr, "%02X:%02X:%02X:%02X:%02X:%02X", baseMac[0], baseMac[1], baseMac[2], baseMac[3], baseMac[4], baseMac[5]);
     return String(baseMacChr);
@@ -35,8 +34,7 @@ String net_getMacAddress() {
 
 String net_getMacAddressShort() {
     uint8_t baseMac[6];
-    // Get MAC address for WiFi station
-    esp_read_mac(baseMac, ESP_MAC_WIFI_STA);
+    WiFi.macAddress(baseMac);
     char baseMacChr[13] = {0};
     sprintf(baseMacChr, "%02X%02X%02X%02X%02X%02X", baseMac[0], baseMac[1], baseMac[2], baseMac[3], baseMac[4], baseMac[5]);
     return String(baseMacChr);

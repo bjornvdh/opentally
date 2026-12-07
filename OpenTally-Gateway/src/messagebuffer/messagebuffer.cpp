@@ -27,4 +27,5 @@ MessageStruct messagebuffer_getnextmessage()
         xSemaphoreGive(msgBufMutex);
         return msg;
     }
+    return MessageStruct{};
 }
