@@ -36,7 +36,7 @@
     #define KEYPAD_HWBUTTONS_ACTIVE_HIGH false
     #define KEYPAD_HWBUTTON1 35 // 35
     #define KEYPAD_HWBUTTON2 0 // 0
-    #define KEYPAD_GPIO_WAKEUP_SEL GPIO_SEL_35
+    #define KEYPAD_GPIO_WAKEUP_SEL (1ULL << 35)
     #define HAS_KEYPAD_16KEYS
     #define HAS_KEYPAD_LEDS true
     #define IS_OSCSERVER
@@ -52,7 +52,7 @@
     #define KEYPAD_HWBUTTONS_ACTIVE_HIGH true
     #define KEYPAD_HWBUTTON1 33 // 35
     #define KEYPAD_HWBUTTON2 32 // 0
-    #define KEYPAD_GPIO_WAKEUP_SEL GPIO_SEL_35
+    #define KEYPAD_GPIO_WAKEUP_SEL (1ULL << 35)
 
     #define HAS_LEDPANEL
 
@@ -68,7 +68,7 @@
     #define KEYPAD_HWBUTTONS_ACTIVE_HIGH true
     #define KEYPAD_HWBUTTON1 37 // 35
     #define KEYPAD_HWBUTTON2 38 // 0
-    #define KEYPAD_GPIO_WAKEUP_SEL GPIO_SEL_37
+    #define KEYPAD_GPIO_WAKEUP_SEL (1ULL << 37)
     #define OPENTALLY_DEVICE_TYPE 0
     #define IS_OSCCLIENT
     #define HOSTNAME_PREFIX "OTLight"
