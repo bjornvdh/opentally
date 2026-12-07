@@ -7,7 +7,9 @@
 // ONLY ONE should be enabled at any time.
 
 
-#define BUILDCONFIG_GATEWAY
+// Build config is now set via compiler flags (-DBUILDCONFIG_GATEWAY, -DBUILDCONFIG_DISPLAY, -DBUILDCONFIG_TALLY).
+// When building locally without PlatformIO environments, uncomment one of the following:
+//#define BUILDCONFIG_GATEWAY
 //#define BUILDCONFIG_DISPLAY
 //#define BUILDCONFIG_TALLY
 
