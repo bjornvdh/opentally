@@ -15,7 +15,7 @@ void oscsender_task(void* params)
         {
             MessageStruct msgDef = messagebuffer_getnextmessage();
             OSCMessage msg(msgDef.Address.c_str());
-            msg.add(msgDef.P1);
+            msg.add((int32_t)msgDef.P1);
             msg.add(msgDef.P2.c_str());
             msg.add(msgDef.P3.c_str());
 

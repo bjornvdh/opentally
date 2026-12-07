@@ -60,7 +60,7 @@ IPAddress OscServerIp()
 void resolveOscServer()
 {
     Serial.println("[OSCClient resolver]::Resolving OSC server...");
-    ip4_addr_t oscServerAddr;
+    esp_ip4_addr_t oscServerAddr;
     esp_err_t retVal = mdns_query_a(GATEWAY_HOSTNAME, 10000, &oscServerAddr);
     bool knownValueChanged = false;
 
