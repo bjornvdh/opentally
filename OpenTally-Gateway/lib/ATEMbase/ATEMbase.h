@@ -33,7 +33,7 @@ you can keep a clear conscience: http://skaarhoj.com/about/licenses/
 #include "Arduino.h"
 
 #if defined(ESP8266) || defined(ESP32)
-#include <WifiUDP.h>
+#include <WiFiUDP.h>
 using EthernetUDP = WiFiUDP;
 #else
 #include <EthernetUdp.h>
