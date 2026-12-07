@@ -8,8 +8,8 @@
 #include <Preferences.h>
 #include <Arduino.h>
 #include <ArduinoOTA.h>
-#include <Wifi.h>
-#include <WifiManager.h>
+#include <WiFi.h>
+#include <WiFiManager.h>
 #include <ESPmDNS.h>
 
 #define RSSI_POLL_INTERVAL 2500
