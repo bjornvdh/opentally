@@ -1,0 +1,56 @@
+name: Build Firmware
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "OpenTally-Gateway/**"
+      - ".github/workflows/build.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "OpenTally-Gateway/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        env:
+          - name: gateway
+            artifact: firmware-gateway
+          - name: display
+            artifact: firmware-display
+
+    name: Build (${{ matrix.env.name }})
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.platformio/.cache
+          key: ${{ runner.os }}-pio-${{ hashFiles('OpenTally-Gateway/platformio.ini') }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+
+      - name: Build ${{ matrix.env.name }} firmware
+        run: pio run -e ${{ matrix.env.name }}
+        working-directory: OpenTally-Gateway
+
+      - name: Upload firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.env.artifact }}
+          path: OpenTally-Gateway/.pio/build/${{ matrix.env.name }}/firmware.bin
+          if-no-files-found: error

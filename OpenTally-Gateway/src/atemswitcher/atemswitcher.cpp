@@ -1,11 +1,10 @@
 #include <Arduino.h>
 #include <ATEMbase.h>
 #include <ATEMstd.h>
-#include <Wifi.h>
-#include <WifiUdp.h>
+#include <WiFi.h>
+#include <WiFiUdp.h>
 #include <FS.h>
 #include <SPIFFS.h>
-#include <Wifi.h>
 
 #include "atemswitcher.h"
 #include "display/display.h"
