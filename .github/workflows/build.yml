@@ -44,6 +44,18 @@ jobs:
       - name: Install PlatformIO
         run: pip install --upgrade platformio
 
+      - name: Debug WiFi library location
+        run: |
+          pio_home="$HOME/.platformio/packages"
+          echo "=== Packages dir ==="
+          ls "$pio_home" 2>/dev/null || echo "Not found"
+          fw_dir=$(ls -d "$pio_home"/framework-arduinoespressif32* 2>/dev/null | head -1)
+          echo "=== Framework dir: $fw_dir ==="
+          if [ -n "$fw_dir" ]; then
+            ls "$fw_dir/libraries/WiFi/src/" 2>/dev/null || echo "WiFi/src not found"
+          fi
+        working-directory: OpenTally-Gateway
+
       - name: Build ${{ matrix.env.name }} firmware
         run: pio run -e ${{ matrix.env.name }}
         working-directory: OpenTally-Gateway
