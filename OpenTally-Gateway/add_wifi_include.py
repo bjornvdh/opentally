@@ -1,6 +1,6 @@
 """
-Pre-build script: adds the ESP32 Arduino WiFi library's src/ directory to the
-include path. This is needed because PlatformIO's LDF does not automatically
+Pre-build script: adds the ESP32 Arduino WiFi and Network libraries' src/
+directories to the include path. PlatformIO's LDF does not automatically
 propagate framework library include paths into local lib/ headers.
 """
 
@@ -8,14 +8,13 @@ Import("env")  # noqa: F821  (PlatformIO SCons environment)
 import os
 
 try:
-    wifi_src = os.path.join(
-        env.PioPlatform().get_package_dir("framework-arduinoespressif32"),
-        "libraries", "WiFi", "src"
-    )
-    if os.path.isdir(wifi_src):
-        env.Append(CPPPATH=[wifi_src])
-        print(f"[extra_script] Added WiFi include path: {wifi_src}")
-    else:
-        print(f"[extra_script] WARNING: WiFi src dir not found at {wifi_src}")
+    fw_dir = env.PioPlatform().get_package_dir("framework-arduinoespressif32")
+    for lib in ("WiFi", "Network"):
+        src_dir = os.path.join(fw_dir, "libraries", lib, "src")
+        if os.path.isdir(src_dir):
+            env.Append(CPPPATH=[src_dir])
+            print(f"[extra_script] Added include path: {src_dir}")
+        else:
+            print(f"[extra_script] WARNING: {src_dir} not found")
 except Exception as e:
-    print(f"[extra_script] WARNING: could not add WiFi include path: {e}")
+    print(f"[extra_script] WARNING: could not add include paths: {e}")
